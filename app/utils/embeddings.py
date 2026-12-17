@@ -1,8 +1,7 @@
-from sentence_transformers import SentenceTransformer
-
-
 class DenseIndex:
     def __init__(self, documents: list[str]):
+        from sentence_transformers import SentenceTransformer
+
         self.model = SentenceTransformer("BAAI/bge-small-en-v1.5")
         self.document_vectors = self.model.encode(documents, normalize_embeddings=True)
 
